@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      .newbtn {
+        margin: 0 10px;
+        background-color: black;
+        color: white;
+        border: none;
+        border-radius: 3px;
+      }
+    </style>
+  </head>
+  <body>
+    <button class="newbtn">click me</button>
+    <h2 id="textplace">THIS IS MY SECOND TITLE</h2>
+  </body>
+
+  <script>
+    const newBtn = document.querySelector(".newbtn");
+    const textPlace = document.querySelector("#textplace");
+
+    newBtn.addEventListener("mouseover", () => {
+      textPlace.innerHTML = "NEW ME";
+    });
+  </script>
+</html>

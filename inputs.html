@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+    />
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      /* MAIN MENU STYLE START HERE */
+      .main-menu {
+        background-color: purple;
+
+        align-items: center;
+        height: 80px;
+        justify-content: space-between;
+        padding: 0 50px;
+
+        display: none;
+      }
+
+      .logo-large i {
+        color: white;
+        font-size: 40px;
+      }
+
+      nav .large-ul li a {
+        color: white;
+        font-weight: bold;
+        text-decoration: none;
+      }
+
+      nav .large-ul li span {
+        border: 1px solid white;
+        color: white;
+        padding: 10px 30px;
+        text-wrap: nowrap;
+        border-radius: 7px;
+
+        transition:
+          background 0.3s ease,
+          color 0.3s ease;
+      }
+
+      nav .large-ul li span:hover {
+        background: white;
+        color: purple;
+      }
+
+      nav .large-ul li {
+        list-style-type: none;
+        padding: 20px;
+      }
+
+      nav .large-ul {
+        display: flex;
+      }
+
+      /* MAIN MENU STYLES ENDS HERE */
+
+      /* MOBILE MENU STARTS STYLES HERE */
+
+      .container {
+        position: relative;
+      }
+
+      .mobile-view {
+        /* display: none; */
+        left: -450px;
+      }
+
+      input:checked ~ .mobile-view {
+        /* display: none; */
+        display: block;
+        left: 0;
+      }
+
+      .logo {
+        display: flex;
+        justify-content: center;
+        margin: 30px auto;
+      }
+
+      .logo i {
+        font-size: 40px;
+      }
+
+      .mobile-view {
+        padding: 20px;
+        border: 1px solid purple;
+        width: 400px;
+        background-color: purple;
+        color: white;
+        min-height: 100vh;
+        position: absolute;
+        top: 0;
+
+        transition: left 1s ease-in-out;
+      }
+
+      .mobile-ul {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        row-gap: 30px;
+      }
+
+      .mobile-ul li {
+        list-style-type: none;
+        color: white;
+      }
+
+      .mobile-ul li a {
+        color: white;
+        text-decoration: none;
+      }
+
+      .x-box {
+        display: block;
+        text-align: right;
+        font-size: 20px;
+      }
+
+      #checking {
+        display: none;
+      }
+
+      .fa-bars {
+        padding: 30px;
+        font-size: 40px;
+      }
+
+      .mobile-ul span {
+        border: 1px solid white;
+        padding: 10px 50px;
+        border-radius: 7px;
+
+        transition:
+          background 0.3s ease,
+          color 0.3s ease;
+      }
+
+      .mobile-ul span:hover {
+        background: white;
+        color: purple;
+      }
+
+      @media (min-width: 800px) {
+        .mobile-view {
+          left: -400px;
+        }
+
+        .fa-bars {
+          display: none;
+        }
+
+        .main-menu {
+          display: flex;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="main-menu">
+      <div class="logo-large">
+        <i class="fa-regular fa-house"></i>
+      </div>
+      <nav>
+        <ul class="large-ul">
+          <li><a href="">Home</a></li>
+          <li><a href="">About</a></li>
+          <li><a href="">Services</a></li>
+          <li><a href="">Contact</a></li>
+          <li><span>Apply</span></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="container">
+      <label for="checking"><i class="fa-solid fa-bars"></i></label>
+      <input type="checkbox" name="" id="checking" />
+      <div class="mobile-view">
+        <div class="x-box">
+          <label for="checking"><i class="fa-solid fa-x"></i></label>
+        </div>
+        <div class="logo">
+          <i class="fa-regular fa-house"></i>
+        </div>
+        <ul class="mobile-ul">
+          <li><a href="">Home</a></li>
+          <li><a href="">About</a></li>
+          <li><a href="">Services</a></li>
+          <li><a href="">Contact</a></li>
+          <li><span>Apply</span></li>
+        </ul>
+      </div>
+    </div>
+  </body>
+</html>

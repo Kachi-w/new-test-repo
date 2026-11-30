@@ -1,0 +1,602 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LearnHub - Learning Management System</title>
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: Inter, sans-serif;
+      }
+
+      body {
+        background: #f8fafc;
+        color: #111827;
+        line-height: 1.6;
+      }
+
+      .container {
+        width: 90%;
+        max-width: 1200px;
+        margin: auto;
+      }
+
+      header {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        background: white;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+        z-index: 100;
+      }
+
+      nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 18px 0;
+      }
+
+      .logo {
+        font-size: 1.6rem;
+        font-weight: 800;
+        color: #2563eb;
+      }
+
+      nav ul {
+        display: flex;
+        list-style: none;
+        gap: 30px;
+      }
+
+      nav a {
+        text-decoration: none;
+        color: #374151;
+        font-weight: 500;
+        transition: 0.3s;
+      }
+
+      nav a:hover {
+        color: #2563eb;
+      }
+
+      .btn {
+        padding: 14px 28px;
+        border: none;
+        border-radius: 12px;
+        cursor: pointer;
+        font-size: 16px;
+        font-weight: 600;
+        transition: 0.3s;
+        text-decoration: none;
+        display: inline-block;
+      }
+
+      .primary {
+        background: #2563eb;
+        color: white;
+      }
+
+      .primary:hover {
+        background: #1d4ed8;
+        transform: translateY(-2px);
+      }
+
+      .secondary {
+        background: #eff6ff;
+        color: #2563eb;
+      }
+
+      .hero {
+        padding: 160px 0 100px;
+        background: linear-gradient(135deg, #2563eb, #7c3aed);
+        color: white;
+      }
+
+      .hero-content {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        align-items: center;
+        gap: 60px;
+      }
+
+      .hero h1 {
+        font-size: 3.5rem;
+        line-height: 1.1;
+        margin-bottom: 20px;
+      }
+
+      .hero p {
+        font-size: 1.15rem;
+        margin-bottom: 35px;
+        opacity: 0.9;
+      }
+
+      .hero-buttons {
+        display: flex;
+        gap: 15px;
+        flex-wrap: wrap;
+      }
+
+      .mockup {
+        background: white;
+        border-radius: 20px;
+        padding: 25px;
+        color: #111;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+      }
+
+      .card {
+        background: #f8fafc;
+        padding: 18px;
+        border-radius: 12px;
+        margin-bottom: 15px;
+      }
+
+      .progress {
+        height: 8px;
+        background: #ddd;
+        border-radius: 50px;
+        margin-top: 10px;
+        overflow: hidden;
+      }
+
+      .progress span {
+        display: block;
+        height: 100%;
+        background: #2563eb;
+        width: 75%;
+      }
+
+      section {
+        padding: 90px 0;
+      }
+
+      .section-title {
+        text-align: center;
+        margin-bottom: 60px;
+      }
+
+      .section-title h2 {
+        font-size: 2.5rem;
+        margin-bottom: 10px;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 25px;
+      }
+
+      .feature {
+        background: white;
+        padding: 35px;
+        border-radius: 18px;
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.05);
+        transition: 0.3s;
+      }
+
+      .feature:hover {
+        transform: translateY(-8px);
+      }
+
+      .icon {
+        font-size: 40px;
+        margin-bottom: 15px;
+      }
+
+      .split {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 40px;
+        align-items: center;
+      }
+
+      .stats {
+        background: #2563eb;
+        color: white;
+      }
+
+      .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        text-align: center;
+        gap: 30px;
+      }
+
+      .stat h3 {
+        font-size: 2.5rem;
+      }
+
+      .testimonials {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+        gap: 25px;
+      }
+
+      .testimonial {
+        background: white;
+        padding: 30px;
+        border-radius: 18px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+      }
+
+      .pricing {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 30px;
+      }
+
+      .price-card {
+        background: white;
+        padding: 40px;
+        text-align: center;
+        border-radius: 20px;
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.05);
+      }
+
+      .price {
+        font-size: 3rem;
+        font-weight: 800;
+        margin: 20px 0;
+        color: #2563eb;
+      }
+
+      .price-card ul {
+        list-style: none;
+        margin: 25px 0;
+      }
+
+      .price-card li {
+        margin: 12px 0;
+      }
+
+      .faq details {
+        background: white;
+        margin-bottom: 15px;
+        padding: 20px;
+        border-radius: 12px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.04);
+      }
+
+      .cta {
+        background: linear-gradient(135deg, #2563eb, #7c3aed);
+        color: white;
+        text-align: center;
+        border-radius: 25px;
+        padding: 70px 20px;
+      }
+
+      footer {
+        padding: 40px;
+        text-align: center;
+        color: #6b7280;
+      }
+
+      @media (max-width: 900px) {
+        .hero-content,
+        .split {
+          grid-template-columns: 1fr;
+        }
+
+        .hero h1 {
+          font-size: 2.6rem;
+        }
+
+        .stats-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+
+        nav ul {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="container">
+        <nav>
+          <div class="logo">LearnHub</div>
+
+          <ul>
+            <li><a href="#">Home</a></li>
+            <li><a href="#">Features</a></li>
+            <li><a href="#">Courses</a></li>
+            <li><a href="#">Pricing</a></li>
+            <li><a href="#">Contact</a></li>
+          </ul>
+
+          <a href="#" class="btn primary">Get Started</a>
+        </nav>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="container">
+        <div class="hero-content">
+          <div>
+            <h1>Learn Without Limits</h1>
+
+            <p>
+              A complete Learning Management System designed for schools,
+              universities, training centers, and businesses. Create, manage,
+              and deliver engaging online learning experiences.
+            </p>
+
+            <div class="hero-buttons">
+              <a href="#" class="btn primary">Start Free</a>
+
+              <a href="#" class="btn secondary">Watch Demo</a>
+            </div>
+          </div>
+
+          <div class="mockup">
+            <h3>Student Dashboard</h3>
+
+            <div class="card">
+              <strong>UI/UX Design</strong>
+              <div class="progress"><span></span></div>
+            </div>
+
+            <div class="card">
+              <strong>JavaScript Masterclass</strong>
+              <div class="progress"><span style="width: 55%"></span></div>
+            </div>
+
+            <div class="card">
+              <strong>Data Science</strong>
+              <div class="progress"><span style="width: 90%"></span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="section-title">
+          <h2>Everything You Need</h2>
+          <p>Powerful tools for modern digital learning.</p>
+        </div>
+
+        <div class="grid">
+          <div class="feature">
+            <div class="icon">📚</div>
+            <h3>Course Management</h3>
+            <p>
+              Create structured courses with lessons, quizzes, and assignments.
+            </p>
+          </div>
+
+          <div class="feature">
+            <div class="icon">🎥</div>
+            <h3>Video Learning</h3>
+            <p>Host live sessions or upload recorded lectures effortlessly.</p>
+          </div>
+
+          <div class="feature">
+            <div class="icon">📝</div>
+            <h3>Assessments</h3>
+            <p>Quizzes, exams, grading, and automatic evaluation.</p>
+          </div>
+
+          <div class="feature">
+            <div class="icon">📈</div>
+            <h3>Analytics</h3>
+            <p>Track learner performance with detailed reports.</p>
+          </div>
+
+          <div class="feature">
+            <div class="icon">💬</div>
+            <h3>Discussion Forums</h3>
+            <p>Encourage collaboration between learners and instructors.</p>
+          </div>
+
+          <div class="feature">
+            <div class="icon">📱</div>
+            <h3>Mobile Friendly</h3>
+            <p>Access courses anywhere on any device.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="split">
+          <div>
+            <h2>Designed for Students</h2>
+
+            <p>
+              Enjoy personalized learning paths, certificates, progress
+              tracking, quizzes, downloadable resources, and interactive
+              learning.
+            </p>
+          </div>
+
+          <div>
+            <h2>Built for Instructors</h2>
+
+            <p>
+              Create engaging courses, upload videos, schedule live classes,
+              monitor student performance, and automate grading.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="stats">
+      <div class="container">
+        <div class="stats-grid">
+          <div class="stat">
+            <h3>50K+</h3>
+            <p>Students</p>
+          </div>
+
+          <div class="stat">
+            <h3>1,200+</h3>
+            <p>Courses</p>
+          </div>
+
+          <div class="stat">
+            <h3>800+</h3>
+            <p>Instructors</p>
+          </div>
+
+          <div class="stat">
+            <h3>96%</h3>
+            <p>Completion Rate</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="section-title">
+          <h2>Testimonials</h2>
+        </div>
+
+        <div class="testimonials">
+          <div class="testimonial">
+            ⭐⭐⭐⭐⭐
+            <p>
+              "Our university successfully moved online using LearnHub. Students
+              love the experience."
+            </p>
+            <strong>- Sarah Johnson</strong>
+          </div>
+
+          <div class="testimonial">
+            ⭐⭐⭐⭐⭐
+            <p>
+              "The analytics and grading system save us countless hours every
+              week."
+            </p>
+            <strong>- David Miller</strong>
+          </div>
+
+          <div class="testimonial">
+            ⭐⭐⭐⭐⭐
+            <p>
+              "The best LMS we've used. Beautiful interface and easy
+              navigation."
+            </p>
+            <strong>- Emily Brown</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="section-title">
+          <h2>Pricing</h2>
+        </div>
+
+        <div class="pricing">
+          <div class="price-card">
+            <h3>Starter</h3>
+
+            <div class="price">$0</div>
+
+            <ul>
+              <li>✔ 5 Courses</li>
+              <li>✔ 100 Students</li>
+              <li>✔ Certificates</li>
+            </ul>
+
+            <a href="#" class="btn primary">Choose Plan</a>
+          </div>
+
+          <div class="price-card">
+            <h3>Professional</h3>
+
+            <div class="price">$29</div>
+
+            <ul>
+              <li>✔ Unlimited Courses</li>
+              <li>✔ Unlimited Students</li>
+              <li>✔ Live Classes</li>
+              <li>✔ Analytics</li>
+            </ul>
+
+            <a href="#" class="btn primary">Get Started</a>
+          </div>
+
+          <div class="price-card">
+            <h3>Enterprise</h3>
+
+            <div class="price">$99</div>
+
+            <ul>
+              <li>✔ Everything Included</li>
+              <li>✔ API Access</li>
+              <li>✔ Priority Support</li>
+              <li>✔ Custom Branding</li>
+            </ul>
+
+            <a href="#" class="btn primary">Contact Sales</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="section-title">
+          <h2>Frequently Asked Questions</h2>
+        </div>
+
+        <div class="faq">
+          <details>
+            <summary>Can I create unlimited courses?</summary>
+            <p>
+              Yes, Professional and Enterprise plans include unlimited courses.
+            </p>
+          </details>
+
+          <details>
+            <summary>Does it support certificates?</summary>
+            <p>
+              Yes. Certificates can be generated automatically after completion.
+            </p>
+          </details>
+
+          <details>
+            <summary>Can students learn on mobile?</summary>
+            <p>Absolutely. The platform is fully responsive.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="cta">
+          <h2>Start Your Online Learning Journey Today</h2>
+
+          <p style="margin: 20px 0 35px">
+            Join thousands of educators and learners using LearnHub.
+          </p>
+
+          <a href="#" class="btn secondary">Create Free Account</a>
+        </div>
+      </div>
+    </section>
+
+    <footer>© 2026 LearnHub LMS. All rights reserved.</footer>
+  </body>
+</html>
